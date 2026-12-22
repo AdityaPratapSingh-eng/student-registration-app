@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Application</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎓</div>
+        <div>
+          <h1>Student Registration Portal</h1>
+          <p>College Mini Project &bull; HTML, CSS, JavaScript &amp; PHP</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Summary Stats -->
+    <section class="stats-grid" aria-label="Registration Statistics">
+      <div class="stat-card">
+        <span class="stat-label">Total Students</span>
+        <strong class="stat-value" id="totalStudentsCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Courses Offered</span>
+        <strong class="stat-value" id="totalCoursesCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Latest Registration</span>
+        <strong class="stat-value stat-value-sm" id="latestStudentName">—</strong>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Registration Form -->
+      <section class="card form-card" aria-labelledby="formTitle">
+        <div class="card-header">
+          <h2 id="formTitle">Register New Student</h2>
+          <span class="badge" id="formModeBadge">New Entry</span>
+        </div>
+
+        <form id="studentForm" novalidate>
+          <input type="hidden" id="studentId" name="id" />
+
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" name="full_name" placeholder="e.g. Aarav Sharma" required />
+            <small class="error-msg" id="fullNameError"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rollNumber">Roll Number <span class="required">*</span></label>
+              <input type="text" id="rollNumber" name="roll_number" placeholder="e.g. CS2026001" required />
+              <small class="error-msg" id="rollNumberError"></small>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth <span class="required">*</span></label>
+              <input type="date" id="dob" name="dob" required />
+              <small class="error-msg" id="dobError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="aarav@college.edu" required />
+              <small class="error-msg" id="emailError"></small>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" required />
+              <small class="error-msg" id="phoneError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gender">Gender <span class="required">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="error-msg" id="genderError"></small>
+            </div>
+            <div class="form-group">
+              <label for="course">Course <span class="required">*</span></label>
+              <select id="course" name="course" required>
+                <option value="">Select Course</option>
+                <option value="B.Tech CSE">B.Tech CSE</option>
+                <option value="B.Tech IT">B.Tech IT</option>
+                <option value="BCA">BCA</option>
+                <option value="MCA">MCA</option>
+                <option value="B.Sc CS">B.Sc CS</option>
+              </select>
+              <small class="error-msg" id="courseError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="semester">Semester <span class="required">*</span></label>
+            <select id="semester" name="semester" required>
+              <option value="">Select Semester</option>
+              <option value="1st">1st Semester</option>
+              <option value="2nd">2nd Semester</option>
+              <option value="3rd">3rd Semester</option>
+              <option value="4th">4th Semester</option>
+              <option value="5th">5th Semester</option>
+              <option value="6th">6th Semester</option>
+              <option value="7th">7th Semester</option>
+              <option value="8th">8th Semester</option>
+            </select>
+            <small class="error-msg" id="semesterError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address <span class="required">*</span></label>
+            <textarea id="address" name="address" rows="2" placeholder="Enter residential address" required></textarea>
+            <small class="error-msg" id="addressError"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">Register Student</button>
+            <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Student Records Table -->
+      <section class="card table-card" aria-labelledby="recordsTitle">
+        <div class="card-header">
+          <h2 id="recordsTitle">Registered Students</h2>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search name, roll no, email..." aria-label="Search students" />
+            <select id="courseFilter" aria-label="Filter by course">
+              <option value="">All Courses</option>
+              <option value="B.Tech CSE">B.Tech CSE</option>
+              <option value="B.Tech IT">B.Tech IT</option>
+              <option value="BCA">BCA</option>
+              <option value="MCA">MCA</option>
+              <option value="B.Sc CS">B.Sc CS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="studentsTable">
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Course &amp; Sem</th>
+                <th>Contact</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr>
+                <td colspan="5" class="empty-state">Loading student records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
